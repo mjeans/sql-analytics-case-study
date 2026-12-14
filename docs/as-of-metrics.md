@@ -21,6 +21,7 @@ The original full-history results and this snapshot answer different questions; 
 ```bash
 python scripts/build_demo_database.py
 python scripts/run_as_of.py --as-of 2025-06-30
+git diff --exit-code -- outputs/as-of-cohorts.csv outputs/as-of-report.md
 python -m unittest discover -s tests -v
 ```
 

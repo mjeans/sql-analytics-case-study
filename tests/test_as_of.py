@@ -48,6 +48,18 @@ class AsOfTests(unittest.TestCase):
         self.event("a", "2025-01-16")
         self.assertEqual(self.row("2025-02-15")["retention_45d_rate"], 0)
 
+    def test_both_queries_require_activation_before_followup(self):
+        self.member("a", "2025-01-01")
+        self.db.execute("ALTER TABLE members ADD COLUMN age_band TEXT")
+        self.db.executescript((ROOT / "sql/01_metric_views.sql").read_text(encoding="utf-8"))
+        self.event("a", "2025-01-21")  # day 20, without activation
+        flags = "SELECT activated_14d, retained_45d FROM member_activity_metrics"
+        self.assertEqual(tuple(self.db.execute(flags).fetchone()), (0, 0))
+        self.assertEqual(self.row("2025-02-15")["retention_45d_rate"], 0)
+        self.event("a", "2025-01-02")  # add a completed day-1 service
+        self.assertEqual(tuple(self.db.execute(flags).fetchone()), (1, 1))
+        self.assertEqual(self.row("2025-02-15")["retention_45d_rate"], 1)
+
     def test_duplicates_do_not_inflate_members(self):
         self.member("a", "2025-01-01")
         for _ in range(3):

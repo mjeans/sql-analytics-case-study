@@ -3,7 +3,7 @@
 | Metric | Definition | Grain |
 |---|---|---|
 | 14-day activation | At least one completed service from signup through day 14 | Member |
-| 45-day retention | At least one completed service from day 15 through day 45 after signup | Member |
+| 45-day retention | At least one completed service on days 0–14 **and** at least one on days 15–45, inclusive; signup is day 0 | Member |
 | Monthly active member | At least one completed service during a calendar month | Member-month |
 | Completion rate | Completed events divided by all scheduled events | Site-month |
 | Target attainment | Completed services divided by the site's monthly target | Site-month |
@@ -13,7 +13,8 @@
 
 ## Denominator rules
 
-- Activation and retention denominators include every member in the relevant signup group.
+- Full-history activation and retention denominators include every member in the signup group, not just activated members. A day-20 service alone does not qualify; completed services on days 1 and 20 do.
+- The [as-of snapshot](as-of-metrics.md) uses the same event criteria but includes only members who have reached the end of the relevant window in each rate.
 - Event completion uses all scheduled events, not only members with completed events.
 - Cohort size is fixed at signup and does not shrink when a member becomes inactive.
 - Members with no support ticket are excluded from support quartiles and reported separately when needed.

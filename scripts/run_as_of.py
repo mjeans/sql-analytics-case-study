@@ -34,7 +34,7 @@ def run(database, cutoff, output):
         columns = [x[0] for x in cursor.description]
         rows = cursor.fetchall()
     with (output / "as-of-cohorts.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.writer(handle)
+        writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(columns)
         writer.writerows(rows)
     total = lambda key: sum(r[key] for r in rows)
